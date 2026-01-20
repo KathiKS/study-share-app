@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyShare - Upload</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Ensure form inputs are stacked vertically */
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    form input[type="text"],
+    form select,
+    form textarea,
+    form input[type="file"] {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background: #2d89ef;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #1c5fbf;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📤 Upload Study Material</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="upload.html">Upload</a>
+  </nav>
+
+  <div class="container">
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label>Subject:</label>
+      <input type="text" name="subject" required>
+
+      <label>Year:</label>
+      <select name="year" required>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+
+      <label>Department:</label>
+      <input type="text" name="department" required>
+
+      <label>Description:</label>
+      <textarea name="description" rows="4" required></textarea>
+
+      <label>File:</label>
+      <input type="file" name="file" required>
+
+      <button type="submit">Upload</button>
+    </form>
+
+    <p id="status"></p>
+  </div>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+
+      const res = await fetch("api/upload.php", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await res.json();
+      document.getElementById("status").innerText = result.message;
+
+      if (result.success) this.reset();
+    });
+  </script>
+</body>
+</html>

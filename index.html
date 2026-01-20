@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyShare - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Study Material Sharing</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="upload.html">Upload</a>
+  </nav>
+
+  <div class="container">
+    <h2>Shared Materials</h2>
+
+    <label for="subjectFilter">Filter by Subject:</label>
+    <select id="subjectFilter"><option value="">All</option></select>
+
+    <input type="text" id="searchBox" placeholder="Search description...">
+
+    <div id="fileList"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    initHomePage();
+  </script>
+</body>
+</html>
